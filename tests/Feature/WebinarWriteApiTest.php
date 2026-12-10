@@ -98,6 +98,19 @@ class WebinarWriteApiTest extends TestCase
         $this->assertSame('Ajeno', $foreign->fresh()->title);
     }
 
+    public function test_a_write_naming_another_client_is_refused(): void
+    {
+        $this->api($this->key($this->own, true))
+            ->postJson("/api/v1/webinars?client={$this->other->slug}", ['title' => 'Nuevo'])
+            ->assertForbidden();
+
+        $this->api($this->key($this->own, true))
+            ->postJson("/api/v1/webinars?client={$this->own->slug}", ['title' => 'Nuevo'])
+            ->assertCreated();
+
+        $this->assertSame(1, Webinar::withoutGlobalScopes()->count());
+    }
+
     public function test_the_list_only_has_the_key_client_webinars(): void
     {
         $mine = $this->webinar($this->own);

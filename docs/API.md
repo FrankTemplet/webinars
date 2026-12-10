@@ -63,7 +63,9 @@ Filtros comunes: `client` (slug o ID), `webinar_id`, `webinar_slug`,
 ### Crear y editar webinars
 
 - El cliente lo pone la llave. Un `client_id` en el cuerpo se ignora y un
-  webinar de otro cliente responde `404`, como si no existiera.
+  webinar de otro cliente responde `404`, como si no existiera. Si la petición
+  trae `client`, tiene que ser el de la llave (`403` si no): operator lo manda
+  siempre, para confirmar a qué cliente cree que escribe.
 - Las reglas son las del editor del admin (`WebinarForm`): opciones de los
   campos de selección, campos graficables que existan en el formulario, imagen
   obligatoria con la página de gracias, al menos 2 sesiones, slug único dentro

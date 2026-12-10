@@ -178,9 +178,13 @@ class WebinarController extends ApiController
         return $this->query($request)->findOrFail($id);
     }
 
-    /** El cliente de una llave de escritura. `api.write` ya garantizó que existe. */
+    /**
+     * El cliente de una llave de escritura. `api.write` ya garantizó que
+     * existe; si la petición trae `client`, tiene que ser ese mismo (403 si no),
+     * así quien llama confirma a qué cliente cree que escribe.
+     */
     private function writeClientId(Request $request): int
     {
-        return (int) $this->apiKeyClientId($request);
+        return (int) $this->resolveClientId($request);
     }
 }
