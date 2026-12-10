@@ -17,6 +17,76 @@ class Webinar extends Model
     use HasTheme;
     use SoftDeletes;
 
+    /**
+     * El formulario de registro de un webinar nuevo, desde el admin o desde la API.
+     */
+    public const DEFAULT_FORM_SCHEMA = [
+        [
+            'type' => 'text',
+            'label' => 'First Name',
+            'name' => 'first_name',
+            'placeholder' => 'Enter your first name',
+            'required' => true,
+        ],
+        [
+            'type' => 'text',
+            'label' => 'Last Name',
+            'name' => 'last_name',
+            'placeholder' => 'Enter your last name',
+            'required' => true,
+        ],
+        [
+            'type' => 'email',
+            'label' => 'Email',
+            'name' => 'email',
+            'placeholder' => 'Enter your email',
+            'required' => true,
+        ],
+        [
+            'type' => 'tel',
+            'label' => 'Phone Number',
+            'name' => 'phone_number',
+            'placeholder' => 'Enter your phone number',
+            'required' => true,
+        ],
+        [
+            'type' => 'text',
+            'label' => 'Company',
+            'name' => 'company',
+            'placeholder' => 'Enter your company name',
+            'required' => true,
+        ],
+        [
+            'type' => 'text',
+            'label' => 'Country',
+            'name' => 'country',
+            'placeholder' => 'Enter your country',
+            'required' => true,
+        ],
+        [
+            'type' => 'text',
+            'label' => 'Job Title',
+            'name' => 'job_title',
+            'placeholder' => 'Enter your job title',
+            'required' => true,
+        ],
+        [
+            'type' => 'select',
+            'label' => 'Employee Range',
+            'name' => 'employee_range',
+            'placeholder' => 'Select employee range',
+            'required' => true,
+            'options' => [
+                '1-10',
+                '11-50',
+                '51-200',
+                '201-500',
+                '501-1000',
+                '1000+',
+            ],
+        ],
+    ];
+
     protected $fillable = [
         'client_id', 'title', 'show_title', 'subtitle', 'description', 'slug', 'event_date', 'zoom_webinar_id', 'multiple_sessions', 'sessions', 'sessions_label', 'attendees_synced_at', 'zoom_participants_count', 'hero_image', 'mobile_hero_image', 'submit_label', 'header_logo',
         'form_schema', 'chartable_fields', 'tracking_scripts', 'meta_title', 'meta_description', 'clay_webhook_url',

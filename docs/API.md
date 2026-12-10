@@ -25,6 +25,9 @@ php artisan api-key:create "templet_operator"
 
 # Llave restringida a un solo cliente
 php artisan api-key:create "operator-libertynet" --client=libertynet
+
+# Llave que además puede crear y editar los webinars de ese cliente
+php artisan api-key:create "operator-libertynet-write" --client=libertynet --write
 ```
 
 La llave en texto plano solo se muestra al crearla (en la BD se guarda el hash
@@ -32,6 +35,9 @@ SHA-256). Una llave restringida ignora/rechaza el parámetro `client` de otro
 cliente con un `403`.
 
 Para revocar: poner `revoked_at` en el registro de `api_keys`.
+
+`--write` exige `--client`: una llave de escritura siempre está atada a un
+cliente. Si ese cliente se borra, la llave pierde la escritura.
 
 ## Endpoints
 
@@ -44,9 +50,33 @@ Para revocar: poner `revoked_at` en el registro de `api_keys`.
 | GET | `/api/v1/stats/utm` | Registros agrupados por campo UTM |
 | GET | `/api/v1/stats/timeseries` | Registros por día / semana / mes |
 | GET | `/api/v1/stats/domains` | Composición de la asistencia por dominio de correo |
+| GET | `/api/v1/webinars` | Webinars del cliente, con su configuración completa |
+| GET | `/api/v1/webinars/{id}` | Un webinar |
+| POST | `/api/v1/webinars` | Crear un webinar (llave `--write`) |
+| PATCH | `/api/v1/webinars/{id}` | Editar los campos enviados (llave `--write`) |
+| POST | `/api/v1/webinars/{id}/images/{campo}` | Subir `hero_image`, `mobile_hero_image`, `header_logo` o `thank_you_image` (multipart, campo `file`) |
+| DELETE | `/api/v1/webinars/{id}/images/{campo}` | Quitar esa imagen |
 
 Filtros comunes: `client` (slug o ID), `webinar_id`, `webinar_slug`,
 `campaign`, `from`, `to`, `per_page`, `page`.
+
+### Crear y editar webinars
+
+- El cliente lo pone la llave. Un `client_id` en el cuerpo se ignora y un
+  webinar de otro cliente responde `404`, como si no existiera.
+- Las reglas son las del editor del admin (`WebinarForm`): opciones de los
+  campos de selección, campos graficables que existan en el formulario, imagen
+  obligatoria con la página de gracias, al menos 2 sesiones, slug único dentro
+  del cliente.
+- Zoom va solo por ID (`zoom_webinar_id` o el de cada sesión). La API nunca
+  lista los webinars de la cuenta de Zoom, que es compartida entre clientes.
+  Con un ID y sin `event_date`, la fecha se toma de Zoom, y se agregan al
+  formulario los campos que Zoom exige (correo, nombre, apellido).
+- Los tokens de tracking (`access_token` del pixel de Meta) se escriben pero
+  nunca se devuelven: la respuesta trae `has_access_token`. Si un PATCH manda
+  `tracking_scripts` sin el token, se conserva el guardado para ese pixel.
+- Un webinar nuevo sin `form_schema` recibe el formulario por defecto del
+  admin y un slug sacado del título.
 
 ### Campaign Salesforce Field
 
