@@ -22,6 +22,7 @@ class SurveysTable
     {
         return $table
             ->modifyQueryUsing(fn ($query) => $query->with('client'))
+            ->defaultSort('created_at', 'desc')
             ->columns([
                 TextColumn::make('client.name')
                     ->label('Client')
