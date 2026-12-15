@@ -21,6 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'api.key' => \App\Http\Middleware\AuthenticateApiKey::class,
+            'api.write' => \App\Http\Middleware\EnsureApiKeyCanWrite::class,
         ]);
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
 
