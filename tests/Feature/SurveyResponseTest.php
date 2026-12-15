@@ -213,6 +213,19 @@ class SurveyResponseTest extends TestCase
         $this->assertSame(['still_here' => 'sí'], SurveyResponse::firstOrFail()->extra_answers);
     }
 
+    public function test_redirect_url_is_sent_to_the_public_page_only_when_configured(): void
+    {
+        [$client, $survey] = $this->createSurvey();
+
+        $this->get("/{$client->slug}/surveys/{$survey->slug}")
+            ->assertInertia(fn ($page) => $page->where('survey.redirect_url', null));
+
+        $survey->update(['redirect_url' => 'https://www.youtube.com/watch?v=abc123']);
+
+        $this->get("/{$client->slug}/surveys/{$survey->slug}")
+            ->assertInertia(fn ($page) => $page->where('survey.redirect_url', 'https://www.youtube.com/watch?v=abc123'));
+    }
+
     public function test_closed_survey_rejects_responses(): void
     {
         [$client, $survey] = $this->createSurvey(['is_open' => false]);

@@ -131,6 +131,12 @@ class SurveyForm
                 Section::make('Thank You')
                     ->description('Shown on the same page after the response is submitted.')
                     ->schema([
+                        TextInput::make('redirect_url')
+                            ->label('Redirect URL')
+                            ->helperText('Optional. After the response is saved, the visitor is sent to this URL (same tab) instead of seeing the thank-you message.')
+                            ->url()
+                            ->maxLength(2048)
+                            ->columnSpanFull(),
                         TextInput::make('thank_you_title')
                             ->label('Title')
                             ->placeholder('¡Gracias por tu respuesta!')

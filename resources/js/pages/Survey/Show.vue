@@ -50,6 +50,7 @@ interface Survey {
     closed_message?: string;
     thank_you_title?: string;
     thank_you_message?: string;
+    redirect_url?: string | null;
     guests_count: number;
     contact_enabled: boolean;
     copy: SurveyCopy;
@@ -165,7 +166,15 @@ const submit = (): void => {
 
     form.post(props.submitUrl, {
         preserveScroll: true,
-        onSuccess: () => form.reset(),
+        onSuccess: () => {
+            // La respuesta ya quedó guardada: se manda a la URL configurada
+            // en lugar de mostrar el agradecimiento.
+            if (props.survey.redirect_url) {
+                window.location.href = props.survey.redirect_url;
+                return;
+            }
+            form.reset();
+        },
     });
 };
 </script>

@@ -19,6 +19,7 @@ class SurveyAdminFormTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Questions');
         $response->assertSee('Contact Block');
+        $response->assertSee('Redirect URL');
 
         // La copia vieja decía que la plantilla era lo único editable.
         $response->assertDontSee('fixed 5-question template', false);
